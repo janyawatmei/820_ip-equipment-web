@@ -1,14 +1,18 @@
-// ---------- P1: ข้อมูลอุปกรณ์ ----------
-const equipments = [
-  { id: 1, name: "กล้อง Canon EOS R50", category: "กล้อง", status: "available" },
-  { id: 2, name: "ขาตั้งกล้อง", category: "กล้อง", status: "borrowed" },
-  { id: 3, name: "โปรเจกเตอร์ Epson", category: "นำเสนอ", status: "available" },
-  { id: 4, name: "ไมโครโฟนไร้สาย", category: "เสียง", status: "available" },
-  { id: 5, name: "Arduino Uno Kit", category: "อิเล็กทรอนิกส์", status: "borrowed" },
-  { id: 6, name: "โน้ตบุ๊ก", category: "คอมพิวเตอร์", status: "available" },
-  { id: 7, name: "ลำโพงบลูทูธ", category: "เสียง", status: "available" },
-];
-console.table(equipments);4
+// ---------- W03-P1: โหลดข้อมูลจากไฟล์ JSON ----------
+let equipments = [];
+
+function showMessage(text) {
+  const message = document.createElement("p");
+  message.className = "message";
+  message.textContent = text;
+  grid.replaceChildren(message);
+}
+
+async function loadEquipments() {
+  showMessage("กำลังโหลด...");
+  const response = await fetch("data/equipment.json");
+  equipments = await response.json();
+}
 // ---------- P2: สร้างการ์ดจากข้อมูล ----------
 const grid = document.querySelector("#card-grid");
 
@@ -61,13 +65,15 @@ searchInput.addEventListener("input", applyFilters);
 const categorySelect = document.querySelector("#category");
 const summary = document.querySelector("#summary");
 
-const categories = [...new Set(equipments.map((item) => item.category))];
-categories.forEach((name) => {
-  const option = document.createElement("option");
-  option.value = name;
-  option.textContent = name;
-  categorySelect.append(option);
-});
+function fillCategories() {
+  const categories = [...new Set(equipments.map((item) => item.category))];
+  categories.forEach((name) => {
+    const option = document.createElement("option");
+    option.value = name;
+    option.textContent = name;
+    categorySelect.append(option);
+  });
+}
 
 function updateSummary(list) {
   const available = list.reduce((count, item) => (item.status === "available" ? count + 1 : count), 0);
@@ -103,6 +109,12 @@ function loadStatus() {
 }
 
 // ---------- เริ่มทำงาน (ส่วนนี้อยู่ท้ายไฟล์เสมอ) ----------
-loadStatus();
-applyFilters();
+async function start() {
+  await loadEquipments();
+  loadStatus();
+  fillCategories();
+  applyFilters();
+}
+
+start();
     
