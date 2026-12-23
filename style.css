@@ -124,3 +124,8 @@ body {
   flex: 1;
   min-width: 200px;
 }
+/* ---------- W02-P4: สรุปจำนวน ---------- */
+.summary {
+  color: #555;
+  font-weight: bold;
+}
