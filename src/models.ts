@@ -6,3 +6,4 @@ export interface Equipment {
   category: string;
   status: EquipmentStatus;
 }
+
