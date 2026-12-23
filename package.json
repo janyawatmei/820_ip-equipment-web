@@ -1,0 +1,24 @@
+{
+  "name": "ip-equipment-web",
+  "version": "1.0.0",
+  "description": "",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/janyawatmei/820_ip-equipment-web.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/janyawatmei/820_ip-equipment-web/issues"
+  },
+  "homepage": "https://github.com/janyawatmei/820_ip-equipment-web#readme",
+  "devDependencies": {
+    "typescript": "^7.1.2"
+  }
+}
