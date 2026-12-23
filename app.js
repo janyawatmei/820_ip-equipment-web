@@ -6,5 +6,36 @@ const equipments = [
   { id: 4, name: "ไมโครโฟนไร้สาย", category: "เสียง", status: "available" },
   { id: 5, name: "Arduino Uno Kit", category: "อิเล็กทรอนิกส์", status: "borrowed" },
   { id: 6, name: "โน้ตบุ๊ก", category: "คอมพิวเตอร์", status: "available" },
+  { id: 7, name: "ลำโพงบลูทูธ", category: "เสียง", status: "available" },
 ];
-console.table(equipments);
+console.table(equipments);4
+// ---------- P2: สร้างการ์ดจากข้อมูล ----------
+const grid = document.querySelector("#card-grid");
+
+function createCard(item) {
+  const card = document.createElement("article");
+  card.className = "card";
+
+  const title = document.createElement("h2");
+  title.textContent = item.name;
+
+  const category = document.createElement("p");
+  category.className = "category";
+  category.textContent = "หมวด: " + item.category;
+
+  const status = document.createElement("span");
+  status.className = "status " + item.status;
+  status.textContent = item.status === "available" ? "ว่าง" : "ถูกยืม";
+
+  card.append(title, category, status);
+  return card;
+}
+
+function render(list) {
+  const cards = list.map(createCard);
+  grid.replaceChildren(...cards);
+}
+
+// ---------- เริ่มทำงาน (ส่วนนี้อยู่ท้ายไฟล์เสมอ) ----------
+render(equipments);
+    
